@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0b0c;
+  --panel: #121315;
+  --panel-strong: #181a1d;
+  --text: #f0f0f0;
+  --text-muted: #9a9a9a;
+  --border: #26272b;
+  --accent: #ff7a1a;
+  --accent-strong: #ff9a3d;
+  --navy: #0b0b0c;
+}
+
+body {
+  font-family: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
