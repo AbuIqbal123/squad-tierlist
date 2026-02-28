@@ -91,6 +91,17 @@ export default function TierlistsPage() {
     router.push(`/tierlists/${data.id}`);
   };
 
+  const formatDate = (value: string) => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) {
+      return "";
+    }
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const year = String(date.getFullYear());
+    return `${day}-${month}-${year}`;
+  };
+
   return (
     <div className="flex flex-col gap-8">
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6">
@@ -141,7 +152,7 @@ export default function TierlistsPage() {
                   <span>Open tierlist</span>
                   <span className="transition group-hover:text-[var(--accent)]">
                     {tierlist.updated_at
-                      ? `Updated ${new Date(tierlist.updated_at).toLocaleDateString()}`
+                      ? `Updated ${formatDate(tierlist.updated_at)}`
                       : "Updated just now"}
                   </span>
                 </div>
